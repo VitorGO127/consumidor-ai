@@ -1,0 +1,34 @@
+# Segredos
+.env
+*.pem
+
+# Dados brutos e modelos (baixados por script)
+data/raw/
+data/processed/
+*.safetensors
+*.gguf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# .NET
+bin/
+obj/
+
+# Terraform
+.terraform/
+*.tfstate*
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
