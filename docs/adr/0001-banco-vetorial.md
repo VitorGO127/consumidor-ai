@@ -5,7 +5,7 @@
 
 ## Contexto
 
-O RAG precisa guardar embeddings e fazer busca por similaridade. O projeto quer mostrar Oracle (comum em empresas), mas também precisa de um início rápido.
+O RAG precisa guardar embeddings e fazer busca por similaridade. O sistema deve suportar Oracle, comum em ambientes corporativos, sem atrasar o desenvolvimento inicial.
 
 ## Decisão
 
@@ -13,6 +13,6 @@ Começar com Postgres + pgvector, que sobe em segundos e é leve. Manter Oracle 
 
 ## Consequências
 
-- Início rápido na semana 1.
-- A troca para Oracle vira um exercício de SOLID (inversão de dependência) e um post próprio.
+- O ambiente local sobe em segundos.
+- A troca para Oracle não afeta o domínio, graças à inversão de dependência.
 - É preciso manter duas implementações se as duas forem usadas.

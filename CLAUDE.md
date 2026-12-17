@@ -1,7 +1,5 @@
 # ConsumidorAI — contexto para o Claude
 
-Projeto de portfólio público (GitHub + LinkedIn) e de estudo. O autor está aprendendo: explique decisões e conceitos ao implementar, e registre aprendizados em `docs/aprendizados.md` quando algo não óbvio acontecer.
-
 ## Objetivo
 
 Assistente de Direito do Consumidor:
@@ -24,14 +22,14 @@ Assistente de Direito do Consumidor:
 | Observabilidade | Datadog |
 | CI/CD | GitHub Actions |
 
-## Roadmap (3 semanas + evolução)
+## Ordem de implementação
 
-- Semana 1: ingestão do CDC, embeddings, busca, resposta com citação, golden set de 30 perguntas.
-- Semana 2: fine-tuning LoRA no Colab + Hugging Face, servidor MCP, guardrails, CI com evals.
-- Semana 3: API .NET com JWT, chat Angular, GraphRAG, README final e vídeo.
-- Depois: workers + RabbitMQ, Datadog, AWS, SOAP, multi-agente.
+1. Ingestão do CDC, embeddings, busca, resposta com citação, golden set de 30 perguntas.
+2. Fine-tuning LoRA + publicação no Hugging Face, servidor MCP, guardrails, CI com evals.
+3. API .NET com JWT, chat Angular, GraphRAG.
+4. Workers + RabbitMQ, Datadog, AWS, SOAP, multi-agente.
 
-Fase atual: **Semana 1, dia 1 concluído** (estrutura, Docker Compose, README). Atualize esta linha ao avançar.
+Etapa atual: **1, infraestrutura local pronta** (estrutura, Docker Compose, README). Atualize esta linha e a tabela de status do README ao avançar.
 
 ## Convenções
 
@@ -39,8 +37,7 @@ Fase atual: **Semana 1, dia 1 concluído** (estrutura, Docker Compose, README). 
 - Segredos só em `.env` (nunca commitado); `.env.example` documenta as variáveis.
 - Dados brutos fora do git; scripts de download em `data/`.
 - Interfaces para dependências externas (`ILlmClient`, `IVectorStore`, `IMessageBus`) para poder trocar implementações (SOLID).
-- Nunca commitar direto na `main`: toda mudança vai numa branch `<tipo>/<descricao-kebab>` e entra por PR com squash merge, depois de confirmado que funciona (detalhes em `CONTRIBUTING.md`).
+- Nunca commitar direto na `main`: toda mudança vai numa branch `<tipo>/<descricao-kebab>` e entra por PR com squash merge, depois de confirmado que funciona. O título do PR (validado pelo workflow `pr-title.yml`) vira o commit na `main`.
 - Commits e títulos de PR no padrão Conventional Commits, tipo em minúsculas: `feat(escopo): descrição`. Tipos: feat, fix, docs, refactor, test, perf, style, build, ci, chore.
 - Commits pequenos, descrição em português, no imperativo, sem ponto final.
-- Sem linhas de atribuição ao Claude em commits ou PRs: o autor é o único autor.
 - Toda mudança no RAG roda os evals antes do commit.

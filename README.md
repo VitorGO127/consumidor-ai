@@ -2,9 +2,7 @@
 
 Assistente de Direito do Consumidor que responde perguntas citando o Código de Defesa do Consumidor (RAG + GraphRAG) e classifica reclamações reais com um modelo ajustado por fine-tuning (LoRA). Construído com dados públicos brasileiros.
 
-> 🚧 Em construção pública. Acompanhe o progresso no roadmap abaixo.
-
-## O que este projeto demonstra
+## Funcionalidades
 
 - **RAG medido**: busca híbrida, reranking e respostas com citação do artigo, avaliadas com um golden set.
 - **GraphRAG**: grafo de referências cruzadas entre artigos do CDC (Neo4j).
@@ -30,7 +28,7 @@ Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 Pré-requisitos: Docker e Docker Compose.
 
 ```bash
-git clone https://github.com/<seu-usuario>/consumidor-ai.git
+git clone https://github.com/VitorGO127/consumidor-ai.git
 cd consumidor-ai
 cp .env.example .env
 docker compose up -d
@@ -63,12 +61,17 @@ Serviços disponíveis hoje:
 
 Os dados brutos não são versionados; os scripts em [`data/`](data/) fazem o download.
 
-## Roadmap
+## Status
 
-- [ ] Semana 1 — RAG no ar: ingestão do CDC, busca, resposta com citação, primeiros evals
-- [ ] Semana 2 — Fine-tuning (LoRA), servidor MCP, guardrails e CI
-- [ ] Semana 3 — API .NET com JWT, chat em Angular, GraphRAG, vídeo de demonstração
-- [ ] Depois — RabbitMQ e workers, Datadog, deploy na AWS, endpoint SOAP, multi-agente
+| Componente | Status |
+| --- | --- |
+| Infraestrutura local (Docker Compose, Postgres + pgvector, RabbitMQ) | ✅ Pronto |
+| Ingestão do CDC e RAG com citação | Em desenvolvimento |
+| Fine-tuning (LoRA) do classificador de reclamações | Planejado |
+| Servidor MCP e guardrails | Planejado |
+| API .NET com JWT e frontend Angular | Planejado |
+| GraphRAG (Neo4j) | Planejado |
+| Workers, Datadog e deploy na AWS | Planejado |
 
 ## Estrutura
 
@@ -82,13 +85,9 @@ finetuning/        Notebooks e scripts de LoRA + model cards
 evals/             Golden set, scripts e relatórios
 data/              Scripts de download dos dados públicos
 infra/             Banco local e, depois, Terraform/CDK da AWS
-docs/              Arquitetura, ADRs e diário de aprendizados
+docs/              Arquitetura e registros de decisão (ADRs)
 ```
 
-## Como contribuir
+## Aviso
 
-Fluxo com branches e Pull Requests, commits no padrão Conventional Commits. Veja o [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Limitações
-
-Projeto educacional. As respostas não substituem orientação jurídica profissional.
+As respostas do assistente são informativas e não substituem orientação jurídica profissional.
