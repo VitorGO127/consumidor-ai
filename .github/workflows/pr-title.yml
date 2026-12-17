@@ -1,0 +1,35 @@
+name: Título do PR
+
+# Com squash merge, o título do PR vira o commit na main.
+# Este job garante que ele siga o Conventional Commits.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            refactor
+            test
+            perf
+            style
+            build
+            ci
+            chore
+          requireScope: false
+          subjectPattern: ^[a-zà-ú].+$
+          subjectPatternError: |
+            A descrição "{subject}" deve começar com letra minúscula,
+            no imperativo. Ex.: "feat(api): adiciona login com JWT".
