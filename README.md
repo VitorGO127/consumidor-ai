@@ -85,6 +85,10 @@ infra/             Banco local e, depois, Terraform/CDK da AWS
 docs/              Arquitetura, ADRs e diário de aprendizados
 ```
 
+## Como contribuir
+
+Fluxo com branches e Pull Requests, commits no padrão Conventional Commits. Veja o [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Limitações
 
 Projeto educacional. As respostas não substituem orientação jurídica profissional.

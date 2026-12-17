@@ -39,5 +39,8 @@ Fase atual: **Semana 1, dia 1 concluído** (estrutura, Docker Compose, README). 
 - Segredos só em `.env` (nunca commitado); `.env.example` documenta as variáveis.
 - Dados brutos fora do git; scripts de download em `data/`.
 - Interfaces para dependências externas (`ILlmClient`, `IVectorStore`, `IMessageBus`) para poder trocar implementações (SOLID).
-- Commits pequenos, mensagens em português, no imperativo.
+- Nunca commitar direto na `main`: toda mudança vai numa branch `<tipo>/<descricao-kebab>` e entra por PR com squash merge, depois de confirmado que funciona (detalhes em `CONTRIBUTING.md`).
+- Commits e títulos de PR no padrão Conventional Commits, tipo em minúsculas: `feat(escopo): descrição`. Tipos: feat, fix, docs, refactor, test, perf, style, build, ci, chore.
+- Commits pequenos, descrição em português, no imperativo, sem ponto final.
+- Sem linhas de atribuição ao Claude em commits ou PRs: o autor é o único autor.
 - Toda mudança no RAG roda os evals antes do commit.
